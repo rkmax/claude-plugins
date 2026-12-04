@@ -15,30 +15,31 @@ function selectPlugin(id, announce = true) {
   document.querySelector('#install-command + button').textContent = 'Copy';
   document.querySelector('#example-title').textContent = titles[id];
   panel.dataset.plugin = id;
-  window.renderPluginExample(example, id);
+  window.renderPluginExample(example, id, titles[id]);
   if (announce) document.querySelector('#selection-status').textContent = titles[id] + ' example shown below the plugin choices.';
 }
 cards.forEach(card => card.addEventListener('click', () => selectPlugin(card.dataset.plugin)));
 choice.addEventListener('change', () => selectPlugin(choice.value));
 selectPlugin('graph', false);
 
-document.querySelectorAll('.copy').forEach(button => {
-  let reset;
-  button.addEventListener('click', async () => {
-    const code = button.previousElementSibling;
-    try {
-      await navigator.clipboard.writeText(code.textContent);
-      button.textContent = 'Copied';
-      document.querySelector('#copy-status').textContent = 'Command copied.';
-    } catch {
-      const range = document.createRange();
-      range.selectNodeContents(code);
-      getSelection().removeAllRanges();
-      getSelection().addRange(range);
-      button.textContent = 'Selected';
-      document.querySelector('#copy-status').textContent = 'Command selected. Press Ctrl+C or Command+C to copy.';
-    }
-    clearTimeout(reset);
-    reset = setTimeout(() => { button.textContent = 'Copy'; }, 2400);
-  });
+const copyTimers = new WeakMap();
+document.addEventListener('click', async event => {
+  const button = event.target.closest('button.copy');
+  if (!button) return;
+  const source = button.previousElementSibling;
+  const status = document.querySelector('#copy-status');
+  try {
+    await navigator.clipboard.writeText(source.textContent);
+    button.textContent = 'Copied';
+    status.textContent = 'Copied to clipboard.';
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(source);
+    getSelection().removeAllRanges();
+    getSelection().addRange(range);
+    button.textContent = 'Selected';
+    status.textContent = 'Text selected. Press Ctrl+C or Command+C to copy.';
+  }
+  clearTimeout(copyTimers.get(button));
+  copyTimers.set(button, setTimeout(() => { button.textContent = 'Copy'; }, 2400));
 });

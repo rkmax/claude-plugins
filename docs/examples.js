@@ -48,7 +48,11 @@
   function graph(container) {
     header(container, 'Find what slows the first search', '/graph The first search takes 1,800 ms. Investigate how to get it under 500 ms, including whether Redis helps.');
     const result = element('div', 'ex-output');
-    result.append(element('p', 'ex-lead', 'Connection setup dominates. Redis is not yet justified.'));
+    result.append(element('p', 'ex-lead', 'Two agents investigate in parallel. A third checks their claims against the traces.'));
+    const findings = element('div', 'ex-split');
+    block(findings, 'Timing agent', 'Opening a new connection takes 1,200 ms. Reusing one takes 20 ms.');
+    block(findings, 'Query agent', 'SQL takes 450 ms in both runs. A result cache could save time on repeated searches.');
+    result.append(findings);
     const traces = element('figure', 'ex-traces');
     traces.append(element('figcaption', '', 'Sample traces · same uncached search · milliseconds'));
     const traceData = [
@@ -78,8 +82,8 @@
     });
     traces.append(legend);
     result.append(traces);
-    block(result, 'Fresh-context verification', 'Totals match. Connection reuse saves 1,180 ms but still misses the 500 ms target.', 'ex-verifier');
-    block(result, 'Next action', 'Reuse connections, then inspect the 450 ms SQL query. A cold Redis cache still runs that query.', 'ex-conclusion');
+    block(result, 'Independent verifier', 'The traces confirm the 1,180 ms saving from connection reuse. Neither trace tests Redis, so its effect on repeat searches remains unverified.', 'ex-verifier');
+    block(result, 'Report', 'Reuse connections first. At 620 ms, the first search still misses the 500 ms target. Inspect the SQL query next.', 'ex-conclusion');
     container.append(result);
   }
 
@@ -131,19 +135,27 @@
     section.append(quote, element('p', '', 'Assumes Redis is the best choice.'));
     result.append(section);
     const rewrite = element('section', 'ex-block ex-rewrite');
-    rewrite.append(element('h4', 'ex-label', 'Neutral rewrite · ready to copy'));
+    rewrite.append(element('h4', 'ex-label', 'Neutral rewrite'));
     rewrite.append(element('blockquote', '', 'The first search takes 1,800 ms and must take under 500 ms. How well would Redis meet that target compared with the current implementation and other approaches?'));
+    const copy = element('button', 'copy ex-copy', 'Copy');
+    copy.type = 'button';
+    copy.setAttribute('aria-label', 'Copy rewritten question');
+    rewrite.append(copy);
     result.append(rewrite);
     container.append(result);
   }
 
   const renderers = { graph, 'what-how': whatHow, unlead };
-  window.renderPluginExample = (container, pluginId) => {
+  window.renderPluginExample = (container, pluginId, title) => {
     if (!Object.hasOwn(renderers, pluginId)) return;
     container.replaceChildren();
     renderers[pluginId](container);
     const source = element('a', 'ex-source', 'Read the plugin source ↗');
     source.href = 'https://github.com/rkmax/claude-plugins/blob/main/plugins/' + pluginId + '/skills/' + pluginId + '/SKILL.md';
-    container.append(source);
+    const install = element('a', 'ex-install', 'Install ' + title);
+    install.href = '#install';
+    const actions = element('div', 'ex-actions');
+    actions.append(install, source);
+    container.append(actions);
   };
 })();
