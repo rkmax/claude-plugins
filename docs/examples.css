@@ -1,0 +1,107 @@
+.plugin-example{color:#172a4b;background:#f3f0e7;min-width:0;font-size:15px;line-height:1.55;overflow-wrap:anywhere}
+.plugin-example *{box-sizing:border-box}
+.plugin-example p,.plugin-example figure,.plugin-example blockquote{margin:0}
+.plugin-example .ex-title{font-size:clamp(24px,4vw,34px);line-height:1.15;letter-spacing:-.025em;margin:0 0 24px;font-weight:600;max-width:26ch}
+.plugin-example .ex-label{font-size:13px;line-height:1.4;font-weight:700;margin:0 0 9px;color:#4c596d}
+.plugin-example .ex-input{border-top:1px solid #c9c9c3;border-bottom:1px solid #c9c9c3;padding:17px 0;margin-bottom:25px}
+.plugin-example .ex-prompt{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--mono,monospace);font-size:13px;line-height:1.8;color:#233e60}
+.plugin-example .ex-traces{padding:19px 20px;background:#e7e9e4;border:1px solid #c9cfc8;border-radius:5px;margin:0 0 22px}
+.plugin-example .ex-traces figcaption{font-size:13px;line-height:1.5;color:#4c596d;margin-bottom:19px}
+.plugin-example .ex-trace+.ex-trace{margin-top:19px}
+.plugin-example .ex-trace-heading{display:flex;justify-content:space-between;gap:12px;font-size:13px;margin-bottom:7px}
+.plugin-example .ex-trace-heading strong{white-space:nowrap;font-variant-numeric:tabular-nums}
+.plugin-example .ex-bar{display:flex;width:100%;height:13px;background:#d4dad5;border-radius:2px;overflow:hidden}
+.plugin-example .ex-segment{height:100%;flex:none}
+.plugin-example .ex-queue{background:#315d80}
+.plugin-example .ex-build{background:#96713e}
+.plugin-example .ex-tests{background:#6b8271}
+.plugin-example .ex-trace-detail{font-size:13px;line-height:1.6;margin-top:6px;color:#4c596d;font-variant-numeric:tabular-nums}
+.plugin-example .ex-legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:#4c596d;margin-top:18px}
+.plugin-example .ex-legend span{display:inline-flex;align-items:center;gap:6px}
+.plugin-example .ex-legend i{display:inline-block;width:8px;height:8px;border-radius:1px}
+.plugin-example .ex-split{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:23px}
+.plugin-example .ex-block p{font-size:14px;line-height:1.6}
+.plugin-example .ex-verifier{border-top:1px solid #c9c9c3;padding-top:19px;margin-bottom:20px}
+.plugin-example .ex-conclusion{border-left:3px solid #315d80;padding:4px 0 4px 15px}
+.plugin-example .ex-conclusion p{font-weight:600}
+.plugin-example .ex-modes{border:0;padding:0;margin:28px 0 22px;min-width:0}
+.plugin-example .ex-modes legend{padding:0;margin-bottom:12px}
+.plugin-example .ex-mode-options{display:flex;flex-wrap:wrap;gap:8px}
+.plugin-example .ex-mode{position:relative;cursor:pointer;display:inline-flex;align-items:center;gap:7px;padding:9px 12px;border:1px solid #aeb6bd;border-radius:4px;font-size:13px;line-height:1.4}
+.plugin-example .ex-mode:has(input:checked){background:#172a4b;border-color:#172a4b;color:#f3f0e7}
+.plugin-example .ex-mode input{margin:0;width:14px;height:14px;accent-color:#315d80;cursor:pointer}
+.plugin-example .ex-mode:focus-within{outline:3px solid #96713e;outline-offset:3px}
+.plugin-example .ex-mode-description{font-size:13px;color:#4c596d;margin-top:11px}
+.plugin-example .ex-assignment{background:#e7e9e4;border:1px solid #c9cfc8;border-radius:5px;padding:19px 20px;min-height:167px}
+.plugin-example .ex-assignment p{font-size:16px;line-height:1.6}
+.plugin-example .ex-steering{margin-bottom:25px}
+.plugin-example .ex-loaded{font-size:22px!important;line-height:1.45!important;margin-bottom:12px!important}
+.plugin-example mark{color:#704321;background:#e8dbc5;padding:1px 4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.plugin-example .ex-rewrite{border-left:3px solid #315d80;padding:4px 0 4px 18px}
+.plugin-example .ex-rewrite blockquote{font-size:20px;line-height:1.5;letter-spacing:-.01em}
+.plugin-example .ex-source{display:inline-block;color:#315d80;font-size:13px;text-underline-offset:4px}
+.plugin-example .ex-source:focus-visible{outline:3px solid #96713e;outline-offset:5px}
+@media(max-width:520px){.plugin-example .ex-split{grid-template-columns:1fr;gap:20px}.plugin-example .ex-traces{padding:16px 13px}.plugin-example .ex-trace-heading{font-size:13px}.plugin-example .ex-assignment{padding:17px 15px;min-height:0}.plugin-example .ex-rewrite blockquote{font-size:18px}.plugin-example .ex-mode{padding:10px}.plugin-example .ex-title{margin-bottom:20px}}
+@media(prefers-reduced-motion:reduce){.plugin-example *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.plugin-example .ex-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-top: 24px;
+}
+.plugin-example .ex-install {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--ink);
+  color: var(--paper);
+}
+.plugin-example .ex-install:focus-visible { outline: 3px solid #315d80; }
+
+.plugin-example { container-type: inline-size; }
+.plugin-example .ex-workflow {
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 22px;
+  margin-bottom: 22px;
+}
+.ex-chart {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  border: 1px solid #c9cfc8;
+  border-radius: 5px;
+  background: #e7e9e4;
+}
+.ex-stage { display: grid; gap: 8px; }
+.ex-stage span {
+  display: grid;
+  place-items: center;
+  min-height: 32px;
+  padding: 4px 10px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid #a5afae;
+  border-radius: 4px;
+}
+.ex-stage:last-child span { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.ex-wire { flex: 1; min-width: 12px; height: 80px; }
+.ex-wire path { stroke: #466575; stroke-width: 1.5; fill: none; vector-effect: non-scaling-stroke; }
+.ex-wire .ex-narrow { display: none; }
+.ex-workflow figcaption { font-size: 14px; margin-top: 11px; }
+@container (max-width: 415px) {
+  .ex-chart { flex-direction: column; }
+  .ex-pair { width: 100%; grid-template-columns: 1fr 1fr; }
+  .ex-pair span { justify-self: center; white-space: normal; overflow-wrap: normal; text-align: center; line-height: 1.25; }
+  .ex-wire { flex: none; height: 16px; width: 100%; }
+  .ex-wire .ex-narrow { display: block; }
+  .ex-wire .ex-wide { display: none; }
+}
