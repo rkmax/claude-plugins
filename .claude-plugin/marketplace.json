@@ -16,6 +16,11 @@
       "name": "what-how",
       "source": "./plugins/what-how",
       "description": "Separate a request's WHAT (the outcome wanted) from its HOW (the method it prescribes), clarify the WHAT, then choose whether the HOW is weighed, kept as advisory, or dropped before the work starts."
+    },
+    {
+      "name": "unlead",
+      "source": "./plugins/unlead",
+      "description": "Identify the answer a prompt steers toward and rewrite the question while preserving deliberate constraints and advocacy."
     }
   ]
 }

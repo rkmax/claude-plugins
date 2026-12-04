@@ -1,0 +1,8 @@
+{
+  "name": "unlead",
+  "description": "Identify the answer a prompt steers toward and rewrite the question while preserving deliberate constraints and advocacy.",
+  "version": "0.1.0",
+  "author": {
+    "name": "rkmax"
+  }
+}
