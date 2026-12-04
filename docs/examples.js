@@ -199,10 +199,6 @@
     const rewrite = element('section', 'ex-block ex-rewrite');
     rewrite.append(element('h4', 'ex-label', 'Neutral rewrite'));
     rewrite.append(element('blockquote', '', 'How did editing a document in the new editor compare with editing it in the old one?'));
-    const copy = element('button', 'copy ex-copy', 'Copy');
-    copy.type = 'button';
-    copy.setAttribute('aria-label', 'Copy rewritten question');
-    rewrite.append(copy);
     result.append(rewrite);
     container.append(result);
   }

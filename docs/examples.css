@@ -51,8 +51,7 @@
   gap: 12px 20px;
   margin-top: 24px;
 }
-.plugin-example .ex-install,
-.plugin-example .ex-copy {
+.plugin-example .ex-install {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -60,20 +59,10 @@
   border-radius: 4px;
   font-size: 14px;
   font-weight: 600;
-}
-.plugin-example .ex-install {
   background: var(--ink);
   color: var(--paper);
 }
-.plugin-example .ex-copy {
-  color: var(--ink);
-  border: 1px solid #aeb6bd;
-  background: transparent;
-  margin-top: 12px;
-}
-.plugin-example .ex-copy:hover { background: #e7e9e4; }
-.plugin-example .ex-install:focus-visible,
-.plugin-example .ex-copy:focus-visible { outline: 3px solid #315d80; }
+.plugin-example .ex-install:focus-visible { outline: 3px solid #315d80; }
 
 .plugin-example { container-type: inline-size; }
 .plugin-example .ex-workflow {
