@@ -6,9 +6,9 @@
   const canvas = document.querySelector('#sculpture');
   const context = canvas.getContext('2d');
   const forms = [
-    {name:'Graph', caption:'CONVERGENCIA', ink:'#c7f7b4', fill:'#254a37'},
-    {name:'What–How', caption:'SEPARACIÓN', ink:'#ded6ff', fill:'#3b374d'},
-    {name:'Unlead', caption:'REFORMULACIÓN', ink:'#ffcfab', fill:'#503d34'}
+    {name:'Graph', ink:'#c7f7b4', fill:'#254a37'},
+    {name:'What–How', ink:'#ded6ff', fill:'#3b374d'},
+    {name:'Unlead', ink:'#ffcfab', fill:'#503d34'}
   ];
 
   function center(t, form, strand) {
@@ -107,7 +107,7 @@
     cancelAnimationFrame(raf);
     const button=document.querySelector('#motion');
     button.textContent=playing?'Ⅱ':'▷';
-    button.title=playing?'Pausar animación':'Animar la lámina';
+    button.title=playing?'Pause animation':'Play animation';
     button.setAttribute('aria-label',button.title);
     if(playing && inView && !document.hidden){
       previousTime=performance.now();
@@ -117,11 +117,9 @@
   function select(offset) {
     form=(form+offset+forms.length)%forms.length;
     const number=String(form+1).padStart(2,'0');
-    document.querySelector('#figure-no').textContent=number;
     document.querySelector('#plate-no').textContent=number;
-    document.querySelector('#form-label').textContent=forms[form].caption;
     document.querySelector('#figure-title').textContent=forms[form].name;
-    document.querySelector('#figure-example').setAttribute('aria-label','Ver ejemplo de '+forms[form].name);
+    document.querySelector('#figure-example').setAttribute('aria-label','View '+forms[form].name+' example');
     render();
   }
   function drawCard(element, index) {
