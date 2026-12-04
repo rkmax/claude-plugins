@@ -3,50 +3,54 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8f8f2">
+  <meta name="theme-color" content="#142849">
   <meta name="description" content="The Claude Code plugin marketplace by rkmax.">
   <title>rkmax claude plugins</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="atlas.css">
+  <link rel="stylesheet" href="examples.css">
   <script src="figures.js" defer></script>
+  <script src="examples.js" defer></script>
   <script src="atlas.js" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#plugins">Skip to plugins</a>
-  <header id="inicio" class="masthead wrap">
-    <a class="brand" href="#top" aria-label="rkmax claude plugins home"><img src="mark.svg" width="35" height="35" alt="">rkmax</a>
-    <nav aria-label="Main"><a href="#plugins">Plugins</a><a href="#install">Install</a><a class="repository" href="https://github.com/rkmax/claude-plugins">GitHub <span aria-hidden="true">↗</span></a></nav>
+  <header class="masthead wrap">
+    <div class="identity">
+      <h1>rkmax <span>claude plugins</span></h1>
+      <a class="repository" href="https://github.com/rkmax/claude-plugins">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+    <section id="install" class="installation" aria-labelledby="install-title">
+      <div class="install-heading"><h2 id="install-title">Install</h2><label for="install-choice" class="sr">Plugin to install</label><select id="install-choice"><option value="graph">Graph</option><option value="what-how">What–How</option><option value="unlead">Unlead</option></select></div>
+      <div class="command"><code>claude plugin marketplace add rkmax/claude-plugins</code><button type="button" class="copy" aria-label="Copy marketplace command">Copy</button></div>
+      <div class="command"><code id="install-command">claude plugin install graph@rkmax-claude-plugins</code><button type="button" class="copy" aria-label="Copy plugin installation command">Copy</button></div>
+      <span id="copy-status" class="sr" role="status"></span>
+    </section>
   </header>
-  <main class="wrap">
-    <section class="hero" aria-labelledby="title">
-      <div class="intro">
-        <h1 id="title">rkmax <em>claude plugins</em></h1>
-      </div>
-      <section id="install" class="installation" aria-labelledby="instalar">
-        <h2 id="instalar">Install</h2>
-        <div class="commands"><p>Marketplace</p><div class="command"><code>claude plugin marketplace add rkmax/claude-plugins</code><button class="copy">Copy</button></div>
-          <label for="install-choice">Plugin</label><select id="install-choice"><option value="graph">Graph</option><option value="what-how">What–How</option><option value="unlead">Unlead</option></select>
-          <div class="command"><code id="install-command">claude plugin install graph@rkmax-claude-plugins</code><button class="copy">Copy</button></div><span id="copy-status" class="sr" role="status"></span>
-        </div>
-      </section>
-    </section>
-    <section id="plugins" aria-labelledby="coleccion">
-      <div class="section-heading"><h2 id="coleccion">Plugins</h2><button id="motion" type="button">Pause animations</button></div>
+  <main id="plugins" class="wrap workbench">
+    <section class="selection" aria-labelledby="plugins-title">
+      <div class="selection-heading"><h2 id="plugins-title">Plugins</h2><button id="motion" type="button">Pause animations</button></div>
       <div class="cards">
-        <button class="card graph" data-plugin="graph"><span class="art"><canvas aria-hidden="true"></canvas></span><span class="card-body"><strong>Graph</strong><span>Split an investigation across agents, then verify their findings in a fresh context.</span><span class="open-example">View example <i>↗</i></span></span></button>
-        <button class="card what-how" data-plugin="what-how"><span class="art"><canvas aria-hidden="true"></canvas></span><span class="card-body"><strong>What–How</strong><span>Separate the outcome you want from the implementation you suggested.</span><span class="open-example">View example <i>↗</i></span></span></button>
-        <button class="card unlead" data-plugin="unlead"><span class="art"><canvas aria-hidden="true"></canvas></span><span class="card-body"><strong>Unlead</strong><span>Spot the answer your prompt assumes and rewrite the question.</span><span class="open-example">View example <i>↗</i></span></span></button>
+        <button type="button" id="choose-graph" class="card graph" data-plugin="graph" aria-pressed="true" aria-controls="example">
+          <span class="art"><canvas aria-hidden="true"></canvas></span>
+          <span class="card-body"><strong>Graph</strong><span class="description">Where does search lose time?</span><span class="open-example"><span class="card-action">Example</span><span class="arrow" aria-hidden="true">→</span></span></span>
+        </button>
+        <button type="button" id="choose-what-how" class="card what-how" data-plugin="what-how" aria-pressed="false" aria-controls="example">
+          <span class="art"><canvas aria-hidden="true"></canvas></span>
+          <span class="card-body"><strong>What–How</strong><span class="description">Is Redis a requirement?</span><span class="open-example"><span class="card-action">Example</span><span class="arrow" aria-hidden="true">→</span></span></span>
+        </button>
+        <button type="button" id="choose-unlead" class="card unlead" data-plugin="unlead" aria-pressed="false" aria-controls="example">
+          <span class="art"><canvas aria-hidden="true"></canvas></span>
+          <span class="card-body"><strong>Unlead</strong><span class="description">Does this prompt favor Redis?</span><span class="open-example"><span class="card-action">Example</span><span class="arrow" aria-hidden="true">→</span></span></span>
+        </button>
       </div>
     </section>
-
+    <section id="example" class="example-panel" data-plugin="graph" aria-labelledby="example-title">
+      <div class="example-heading"><h2 id="example-title">Graph</h2><span>Example</span></div>
+      <div class="plugin-example"></div>
+    </section>
+    <span id="selection-status" class="sr" role="status"></span>
   </main>
-  <footer class="wrap"><a href="https://github.com/rkmax/claude-plugins">rkmax/claude-plugins ↗</a><a href="https://github.com/rkmax/claude-plugins/blob/main/LICENSE">MIT License</a></footer>
-  <dialog id="example" aria-labelledby="demo-title">
-    <div class="demo-head"><h2 id="demo-title"></h2><button id="close" aria-label="Close example">×</button></div>
-    <pre class="prompt"><code id="invoke"></code></pre>
-    <div id="diagram"></div>
-    <dl id="result"></dl>
-    <a id="source" href="#">Plugin source ↗</a>
-  </dialog>
+  <footer class="wrap"><a href="https://github.com/rkmax/claude-plugins">rkmax/claude-plugins <span aria-hidden="true">↗</span></a><a href="https://github.com/rkmax/claude-plugins/blob/main/LICENSE">MIT License</a></footer>
 </body>
 </html>

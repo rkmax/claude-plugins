@@ -4,9 +4,9 @@
   const tau = 2 * Math.PI;
   const {sin, cos} = Math;
   const forms = [
-    {id:'graph', ink:'#c7f7b4', fill:'#254a37'},
-    {id:'what-how', ink:'#ded6ff', fill:'#3b374d'},
-    {id:'unlead', ink:'#ffcfab', fill:'#503d34'}
+    {id:'graph', ink:'#bce8ca', fill:'#254957'},
+    {id:'what-how', ink:'#f6ae99', fill:'#513c47'},
+    {id:'unlead', ink:'#afc9f3', fill:'#304b73'}
   ];
 
   function center(t, form, strand) {
