@@ -8,7 +8,7 @@ function selectPlugin(id, announce = true) {
   cards.forEach(card => {
     const active = card.dataset.plugin === id;
     card.setAttribute('aria-pressed', String(active));
-    card.querySelector('.card-action').textContent = active ? 'Selected' : 'Example';
+    card.querySelector('.card-action').textContent = active ? 'Selected' : 'Explore';
   });
   choice.value = id;
   document.querySelector('#install-command').textContent = 'claude plugin install ' + id + '@rkmax-claude-plugins';
@@ -16,7 +16,7 @@ function selectPlugin(id, announce = true) {
   document.querySelector('#example-title').textContent = titles[id];
   panel.dataset.plugin = id;
   window.renderPluginExample(example, id, titles[id]);
-  if (announce) document.querySelector('#selection-status').textContent = titles[id] + ' example shown below the plugin choices.';
+  if (announce) document.querySelector('#selection-status').textContent = titles[id] + ' workflow and example selected.';
 }
 cards.forEach(card => card.addEventListener('click', () => selectPlugin(card.dataset.plugin)));
 choice.addEventListener('change', () => selectPlugin(choice.value));

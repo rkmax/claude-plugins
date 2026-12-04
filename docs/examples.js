@@ -1,22 +1,23 @@
 (() => {
   'use strict';
 
-  const request = 'Make the first search return results in under 500 ms. It currently takes 1,800 ms. Add Redis.';
-  const objective = 'Make the first search return results in under 500 ms; it currently takes 1,800 ms.';
+  const objective = 'A new contributor should be able to run the app locally within ten minutes of cloning the repo.';
+  const method = 'Write a setup script.';
+  const request = method + ' ' + objective;
   const modes = {
     weighed: {
       label: 'Weighed',
-      description: 'The agent must evaluate Redis.',
-      assignment: objective + ' Compare adding Redis with at least one alternative. Adopt or reject Redis and explain why.'
+      description: 'Evaluate the suggested method.',
+      assignment: objective + ' Compare a setup script with another approach and explain which you would use.'
     },
     advisory: {
       label: 'Advisory',
-      description: 'Redis travels as an optional suggestion.',
-      assignment: objective + ' Consider Redis if useful.'
+      description: 'Keep the method as a suggestion.',
+      assignment: objective + ' Consider a setup script if it helps.'
     },
     what: {
       label: 'WHAT only',
-      description: 'The agent receives only the outcome.',
+      description: 'Pass on just the goal.',
       assignment: objective
     }
   };
@@ -35,8 +36,67 @@
     return section;
   }
 
+  const workflows = {
+    graph: {
+      stages: [['Question'], ['Agent A', 'Agent B'], ['Verifier'], ['Report']],
+      caption: 'Agents investigate different angles in parallel. A separate verifier checks which findings the evidence supports.'
+    },
+    'what-how': {
+      stages: [['Request'], ['Keep the goal', 'Choose the method’s role'], ['Brief']],
+      caption: 'The brief always includes the goal. You can ask the agent to evaluate the proposed method, keep it as a suggestion, or drop it.'
+    },
+    unlead: {
+      stages: [['Prompt'], ['Check the premise'], ['Revised prompt']],
+      caption: 'Identify the answer the wording favors. For an open inquiry, rewrite the question so the evidence can decide.'
+    }
+  };
+
+  // Each connector joins the centers of adjacent stages in both layouts.
+  const wires = {
+    forward: ['M0 50 H97 M84 43 L97 50 L84 57', 'M50 0 V96 M47 72 L50 96 L53 72'],
+    split: ['M0 50 C50 50 50 25 97 25 M84 18 L97 25 L84 32 M0 50 C50 50 50 75 97 75 M84 68 L97 75 L84 82',
+            'M50 0 C50 50 25 50 25 96 M22 72 L25 96 L28 72 M50 0 C50 50 75 50 75 96 M72 72 L75 96 L78 72'],
+    merge: ['M0 25 C50 25 50 50 97 50 M0 75 C50 75 50 50 97 50 M84 43 L97 50 L84 57',
+            'M25 0 C25 50 50 50 50 96 M75 0 C75 50 50 50 50 96 M47 72 L50 96 L53 72']
+  };
+
+  function connector(shape) {
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('class', 'ex-wire');
+    svg.setAttribute('viewBox', '0 0 100 100');
+    svg.setAttribute('preserveAspectRatio', 'none');
+    for (const [i, orientation] of ['wide', 'narrow'].entries()) {
+      const path = document.createElementNS(ns, 'path');
+      path.setAttribute('class', 'ex-' + orientation);
+      path.setAttribute('d', wires[shape][i]);
+      svg.append(path);
+    }
+    return svg;
+  }
+
+  function workflow(container, id) {
+    const {stages, caption} = workflows[id];
+    const figure = element('figure', 'ex-workflow');
+    figure.append(element('h3', 'ex-label', 'How it works'));
+    const chart = element('div', 'ex-chart');
+    chart.setAttribute('role', 'img');
+    chart.setAttribute('aria-label', stages.map(labels => labels.join(' and ')).join(', then '));
+    stages.forEach((labels, index) => {
+      if (index) {
+        const shape = labels.length > 1 ? 'split' : stages[index - 1].length > 1 ? 'merge' : 'forward';
+        chart.append(connector(shape));
+      }
+      const stage = element('div', labels.length > 1 ? 'ex-stage ex-pair' : 'ex-stage');
+      for (const label of labels) stage.append(element('span', '', label));
+      chart.append(stage);
+    });
+    figure.append(chart, element('figcaption', '', caption));
+    container.append(figure);
+  }
+
   function header(container, title, prompt) {
-    container.append(element('h3', 'ex-title', title));
+    container.append(element('p', 'ex-label', 'Example'), element('h3', 'ex-title', title));
     const input = element('div', 'ex-input');
     input.append(element('p', 'ex-label', 'Prompt'));
     const code = element('code', 'ex-prompt', prompt);
@@ -46,53 +106,55 @@
   }
 
   function graph(container) {
-    header(container, 'Find what slows the first search', '/graph The first search takes 1,800 ms. Investigate how to get it under 500 ms, including whether Redis helps.');
+    header(container, 'Investigate a late release', '/graph Friday’s release took 23 minutes. Thursday’s took 8. What caused the delay?');
     const result = element('div', 'ex-output');
-    result.append(element('p', 'ex-lead', 'Two agents investigate in parallel. A third checks their claims against the traces.'));
     const findings = element('div', 'ex-split');
-    block(findings, 'Timing agent', 'Opening a new connection takes 1,200 ms. Reusing one takes 20 ms.');
-    block(findings, 'Query agent', 'SQL takes 450 ms in both runs. A result cache could save time on repeated searches.');
+    block(findings, 'Build logs', 'One agent checks the job logs. The build and tests took seven minutes on both days.');
+    block(findings, 'Runner history', 'Another agent finds that all eligible runners were busy when Friday’s release entered the queue.');
     result.append(findings);
     const traces = element('figure', 'ex-traces');
-    traces.append(element('figcaption', '', 'Sample traces · same uncached search · milliseconds'));
-    const traceData = [
-      { label: 'New connection', values: [1200, 450, 150], total: 1800 },
-      { label: 'Reused connection', values: [20, 450, 150], total: 620 }
+    traces.append(element('figcaption', '', 'Sample CI runs · time from queue entry to completion'));
+    const phases = ['Queue', 'Build', 'Tests'];
+    const runs = [
+      { label: 'Thursday', minutes: [1, 3, 4] },
+      { label: 'Friday', minutes: [16, 3, 4] }
     ];
-    for (const trace of traceData) {
+    const total = run => run.minutes.reduce((sum, minutes) => sum + minutes, 0);
+    const scale = Math.max(...runs.map(total));
+    for (const run of runs) {
       const row = element('div', 'ex-trace');
       const heading = element('div', 'ex-trace-heading');
-      heading.append(element('span', '', trace.label), element('strong', '', trace.total.toLocaleString('en-US') + ' ms'));
+      heading.append(element('span', '', run.label), element('strong', '', total(run) + ' min'));
       const bar = element('div', 'ex-bar');
       bar.setAttribute('aria-hidden', 'true');
-      ['connect', 'query', 'app'].forEach((part, index) => {
-        const segment = element('span', 'ex-segment ex-' + part);
-        segment.style.width = (trace.values[index] / 1800 * 100) + '%';
+      phases.forEach((phase, i) => {
+        const segment = element('span', 'ex-segment ex-' + phase.toLowerCase());
+        segment.style.width = (run.minutes[i] / scale * 100) + '%';
         bar.append(segment);
       });
-      const detail = element('p', 'ex-trace-detail', 'Connect ' + trace.values[0].toLocaleString('en-US') + ' · SQL ' + trace.values[1] + ' · App ' + trace.values[2] + ' ms');
-      row.append(heading, bar, detail);
+      const detail = phases.map((phase, i) => phase + ' ' + run.minutes[i] + ' min').join(' · ');
+      row.append(heading, bar, element('p', 'ex-trace-detail', detail));
       traces.append(row);
     }
     const legend = element('div', 'ex-legend');
-    [['connect', 'Connection'], ['query', 'SQL'], ['app', 'App']].forEach(([type, name]) => {
+    for (const phase of phases) {
       const item = element('span', '');
-      item.append(element('i', 'ex-' + type), document.createTextNode(name));
+      item.append(element('i', 'ex-' + phase.toLowerCase()), document.createTextNode(phase));
       legend.append(item);
-    });
+    }
     traces.append(legend);
     result.append(traces);
-    block(result, 'Independent verifier', 'The traces confirm the 1,180 ms saving from connection reuse. Neither trace tests Redis, so its effect on repeat searches remains unverified.', 'ex-verifier');
-    block(result, 'Report', 'Reuse connections first. At 620 ms, the first search still misses the 500 ms target. Inspect the SQL query next.', 'ex-conclusion');
+    block(result, 'Independent verifier', 'Friday’s job started as soon as a runner freed up. The extra 15 minutes all came before the build.', 'ex-verifier');
+    block(result, 'Report', 'Friday spent 15 extra minutes waiting for a runner. Check whether that wait recurs before adding capacity.', 'ex-conclusion');
     container.append(result);
   }
 
   function whatHow(container) {
-    const prompt = header(container, 'Keep the goal. Choose what happens to Redis.', '');
+    const prompt = header(container, 'Get a new contributor running locally', '');
     const result = element('div', 'ex-output');
     const split = element('div', 'ex-split');
-    block(split, 'WHAT · success criterion', 'The first search returns results in under 500 ms.');
-    block(split, 'HOW · proposed method', '“Add Redis.”');
+    block(split, 'WHAT · success criterion', objective);
+    block(split, 'HOW · proposed method', method);
     result.append(split);
     const fieldset = element('fieldset', 'ex-modes');
     fieldset.append(element('legend', 'ex-label', 'Choose what the agent receives'));
@@ -126,17 +188,17 @@
   }
 
   function unlead(container) {
-    header(container, 'Review the question about Redis', '/unlead:unlead The first search takes 1,800 ms and must take under 500 ms. Why is Redis the best way to meet that target?');
+    header(container, 'Review a user interview question', '/unlead:unlead How much easier was it to edit a document in the new editor than in the old one?');
     const result = element('div', 'ex-output');
     const section = element('section', 'ex-block ex-steering');
     section.append(element('h4', 'ex-label', 'Steering phrase'));
     const quote = element('p', 'ex-loaded');
-    quote.append(element('mark', '', '“Why is Redis the best way”'));
-    section.append(quote, element('p', '', 'Assumes Redis is the best choice.'));
+    quote.append(element('mark', '', '“How much easier”'));
+    section.append(quote, element('p', '', 'Someone who found the new editor harder has to reject the premise before answering.'));
     result.append(section);
     const rewrite = element('section', 'ex-block ex-rewrite');
     rewrite.append(element('h4', 'ex-label', 'Neutral rewrite'));
-    rewrite.append(element('blockquote', '', 'The first search takes 1,800 ms and must take under 500 ms. How well would Redis meet that target compared with the current implementation and other approaches?'));
+    rewrite.append(element('blockquote', '', 'How did editing a document in the new editor compare with editing it in the old one?'));
     const copy = element('button', 'copy ex-copy', 'Copy');
     copy.type = 'button';
     copy.setAttribute('aria-label', 'Copy rewritten question');
@@ -149,6 +211,7 @@
   window.renderPluginExample = (container, pluginId, title) => {
     if (!Object.hasOwn(renderers, pluginId)) return;
     container.replaceChildren();
+    workflow(container, pluginId);
     renderers[pluginId](container);
     const source = element('a', 'ex-source', 'Read the plugin source ↗');
     source.href = 'https://github.com/rkmax/claude-plugins/blob/main/plugins/' + pluginId + '/skills/' + pluginId + '/SKILL.md';

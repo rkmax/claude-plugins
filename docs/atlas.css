@@ -48,7 +48,6 @@ code{font:12px/1.7 var(--mono);overflow-wrap:anywhere;min-width:0}
 .example-panel{background:var(--paper);color:var(--ink);border-radius:6px;min-width:0;scroll-margin-top:20px}
 .example-heading{display:flex;align-items:baseline;justify-content:space-between;gap:18px;padding:24px 30px 18px;border-bottom:1px solid var(--rule)}
 .example-heading h2{font:600 37px/1.1 var(--display);letter-spacing:-.045em}
-.example-heading>span{font:12px var(--mono);color:var(--muted)}
 .plugin-example{padding:24px 30px 28px;min-width:0}
 footer{padding-block:19px 26px;border-top:1px solid #61718a;display:flex;justify-content:space-between;gap:16px;color:#c5cfde;font:11px/1.5 var(--mono)}
 @media(min-width:1600px){.masthead{gap:140px}.workbench{gap:46px}.card{min-height:190px}.card-body{padding:24px}.description{font-size:15px}}
@@ -81,7 +80,6 @@ footer{padding-block:19px 26px;border-top:1px solid #61718a;display:flex;justify
  .open-example .arrow{font-size:16px;transform:rotate(90deg)}
  .example-heading{padding:18px 20px 16px}
  .example-heading h2{font-size:30px}
- .example-heading>span{font-size:10px}
  .plugin-example{padding:20px}
  footer{font-size:9px;gap:10px;padding-block:18px 24px}
 }
