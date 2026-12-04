@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f8f2">
+  <meta name="description" content="Una guía interactiva de los plugins de rkmax para Claude Code. Explora Graph, What–How y Unlead con ejemplos paso a paso.">
+  <title>Atlas de plugins · rkmax</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="atlas.css">
+  <script src="figures.js" defer></script>
+  <script src="atlas.js" defer></script>
+</head>
+<body id="inicio">
+  <a class="skip" href="#coleccion">Ir a la colección</a>
+  <header class="masthead wrap">
+    <a class="brand" href="#inicio"><img src="mark.svg" width="35" height="35" alt="">Plugin Atlas</a>
+    <nav aria-label="Principal"><a href="#coleccion">Colección</a><a href="#instalar">Instalación</a><a class="repository" href="https://github.com/rkmax/claude-plugins">GitHub <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div class="intro">
+        <p class="eyebrow"><i></i> GUÍA DE CAMPO PARA CLAUDE CODE</p>
+        <h1 id="title">Atlas de<br><em>plugins.</em></h1>
+        <p class="lede">Tres herramientas de rkmax para investigar una pregunta, aclarar un encargo y detectar el sesgo de un prompt.</p>
+        <a class="primary" href="#coleccion">Explorar la colección <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="plate">
+        <div class="frame">
+          <div class="frame-top"><span class="light-dot"></span><span>LÁMINA <b id="plate-no">01</b> / 03</span><button id="motion" type="button" aria-label="Pausar animación" title="Pausar animación">Ⅱ</button></div>
+          <canvas id="sculpture" aria-hidden="true"></canvas>
+          <div class="plate-key"><span class="crosshair">+</span><span id="form-label">CONVERGENCIA</span><span class="crosshair">+</span></div>
+        </div>
+        <figcaption><button id="figure-example" aria-label="Ver ejemplo de Graph"><span class="figure-word">Fig. <b id="figure-no">01</b></span><span id="figure-title">Graph</span><span class="figure-action">Ver ejemplo ↗</span></button><div class="arrows"><button id="previous" aria-label="Lámina anterior">←</button><button id="next" aria-label="Lámina siguiente">→</button></div></figcaption>
+      </figure>
+    </section>
+    <section id="coleccion" aria-labelledby="catalog-title">
+      <div class="section-heading"><h2 id="catalog-title">La colección</h2><span class="catalog-count">03 PLUGINS</span></div>
+      <div class="cards">
+        <button class="card graph" data-plugin="graph"><span class="art"><canvas aria-hidden="true"></canvas></span><span class="card-body"><span class="category">INVESTIGACIÓN</span><strong>Graph</strong><span>Investiga por varias vías y comprueba qué conclusiones se sostienen.</span><span class="open-example">Ver ejemplo <i>↗</i></span></span></button>
+        <button class="card what-how" data-plugin="what-how"><span class="art"><canvas aria-hidden="true"></canvas></span><span class="card-body"><span class="category">DEFINICIÓN</span><strong>What–How</strong><span>Separa lo que quieres conseguir del método que tienes en mente.</span><span class="open-example">Ver ejemplo <i>↗</i></span></span></button>
+        <button class="card unlead" data-plugin="unlead"><span class="art"><canvas aria-hidden="true"></canvas></span><span class="card-body"><span class="category">REFORMULACIÓN</span><strong>Unlead</strong><span>Encuentra la respuesta que tu pregunta da por hecha y vuelve a formularla.</span><span class="open-example">Ver ejemplo <i>↗</i></span></span></button>
+      </div>
+    </section>
+    <section id="instalar" class="installation" aria-labelledby="install-title">
+      <div><p class="eyebrow"><i></i> EN TU TERMINAL</p><h2 id="install-title">Instalación</h2><p>Añade el catálogo a Claude Code una vez. Después instala el plugin que quieras usar.</p></div>
+      <div class="commands"><p><span>01</span> Añade el catálogo</p><div class="command"><code>claude plugin marketplace add rkmax/claude-plugins</code><button class="copy">Copiar</button></div>
+        <label for="install-choice"><span>02</span> Elige un plugin</label><select id="install-choice"><option value="graph">Graph</option><option value="what-how">What–How</option><option value="unlead">Unlead</option></select>
+        <div class="command"><code id="install-command">claude plugin install graph@rkmax-claude-plugins</code><button class="copy">Copiar</button></div><span id="copy-status" class="sr" role="status"></span>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a class="brand" href="#inicio"><img src="mark.svg" alt="" width="24" height="24">Plugin Atlas</a><a href="https://github.com/rkmax/claude-plugins">rkmax / claude-plugins ↗</a></footer>
+  <dialog id="example" aria-labelledby="demo-title">
+    <div class="demo-head"><span class="category">EJEMPLO GUIADO</span><button id="close" aria-label="Cerrar ejemplo">×</button></div>
+    <h2 id="demo-title"></h2><div class="demo-command"><code id="invoke"></code></div><section id="step-content" aria-live="polite"></section>
+    <div class="demo-foot"><a id="source" href="#">Leer el plugin ↗</a><div><button id="back" aria-label="Paso anterior">←</button><button class="primary" id="advance">Siguiente →</button></div></div>
+  </dialog>
+</body>
+</html>
