@@ -22,7 +22,6 @@ nav a:hover,footer a:hover,#source:hover{text-decoration:underline;text-underlin
 h1,h2,h3,.card strong{font-family:var(--serif);font-weight:400}
 h1{font-size:clamp(64px,7.4vw,118px);line-height:.83;letter-spacing:-.055em;margin:27px 0}
 h1 em{display:block;word-spacing:.075em;letter-spacing:-.035em;color:var(--blue);font-weight:400}
-.lede{font-size:clamp(16px,1.28vw,20px);line-height:1.5;max-width:390px;color:var(--muted);margin:0 0 25px}
 #plugins,#install{scroll-margin-top:25px}
 #plugins{border-top:1px solid var(--rule);padding:25px 0 45px}
 .section-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}
@@ -64,7 +63,6 @@ body:has(dialog[open]){overflow:hidden}
  .masthead{height:66px}.brand{font-size:19px;gap:7px}.brand img{width:27px;height:27px}
  nav{gap:13px;font-size:12px}.repository{padding-left:0;border:0}.repository span{margin:0}
  .hero{display:block;padding:34px 0}.intro{margin-bottom:28px}h1{font-size:clamp(62px,14vw,86px);line-height:.97;margin:12px 0}
- .lede{margin-bottom:18px;font-size:16px}
  #plugins{padding-top:26px}.section-heading{margin-bottom:18px}.cards{grid-template-columns:1fr;gap:16px}
  .art{aspect-ratio:2}.card-body{padding:18px 20px}.card strong{font-size:38px}.open-example{padding-top:14px}
  .installation{border-left:0;padding-left:0}.installation h2{font-size:31px;margin-bottom:12px}
