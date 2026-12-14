@@ -27,10 +27,8 @@ plugins/unlead/
   skills/unlead/SKILL.md                 leading question review
 plugins/draft/
   .claude-plugin/plugin.json
-  hooks/hooks.json                       UserPromptSubmit hook that keeps draft parts
-  skills/draft, skills/send              /draft and /send (user-only)
-  bin/claude-draft                       draft state and the text /send hands over
-  tests/draft.sh                         behavior tests (run by check.sh)
+  hooks/hooks.json, hooks/register.ts    mod: /draft and /send, keeps typed prompts as parts
+  tests/draft.test.ts, tests/draft.sh    behavior tests (claude plugin test, run by check.sh)
 ```
 
 In the graph plugin, Worker tier nodes run on `sonnet` and Decision tier nodes on `fable` at max effort, both pinned in their frontmatter.
@@ -68,6 +66,6 @@ claude plugin install draft@rkmax-claude-plugins
 | `/draft open N` | Reopens saved draft N. Sending or cancelling it removes the saved copy. |
 | `/draft cancel` | Closes the draft and discards it. |
 
-Pasted images are not kept, only the text; the hook says so when a part carries one. If another plugin also defines `/send`, use `/draft:send`. Drafts live in `$XDG_STATE_HOME/claude-draft/` (default `~/.local/state/claude-draft/`); `claude-draft count <session_id>` prints the open draft's part count for a status line.
+draft is a Claude Code mod (a hooks module), so it needs a Claude Code version with mods. A kept message leaves the input box empty for the next part. Slash commands typed while a draft is open run as usual and are not kept. Pasted images are not kept, only the text; the `kept (N)` line says so when a part carries one. Drafts live in `$XDG_STATE_HOME/claude-draft/` (default `~/.local/state/claude-draft/`): the open draft of a session in `open/<session_id>.json` (`{"parts": [...]}`), which a status line can read for the part count, and saved drafts in `saved/`.
 
 The graph skill scales the fan-out to the goal: only the angles the question needs are launched. The verifier is mandatory whenever the report drives a decision. The skill only produces reports; it never edits files.
