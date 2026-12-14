@@ -21,6 +21,11 @@
       "name": "unlead",
       "source": "./plugins/unlead",
       "description": "Identify the answer a prompt steers toward and rewrite the question while preserving deliberate constraints and advocacy."
+    },
+    {
+      "name": "draft",
+      "source": "./plugins/draft",
+      "description": "Write one message across many prompts: /draft holds everything you type away from the model until /send hands it over in one piece. List, edit, drop, save and reopen drafts."
     }
   ]
 }

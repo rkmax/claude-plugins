@@ -1,10 +1,11 @@
 # claude-plugins
 
-Markdown-only repo: a Claude Code plugin marketplace
+Claude Code plugin marketplace
 (`.claude-plugin/marketplace.json`). Each plugin lives in
 `plugins/<name>/` with its manifest in `.claude-plugin/plugin.json`, skills
-in `skills/<skill>/SKILL.md` and optional agents in `agents/`. No build, no
-test suite.
+in `skills/<skill>/SKILL.md` and optional agents in `agents/`. No build.
+A plugin that ships code (`draft`) keeps its tests in `tests/*.sh`, which
+`check.sh` runs.
 
 ## Check
 

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Fast structural check for this markdown-only skill repo:
-# frontmatter validity and agent cross-references. No build, no tests.
+# frontmatter validity and agent cross-references, then each plugin's
+# tests/*.sh (plugins that ship code).
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 
@@ -159,3 +160,9 @@ if errors:
 
 print(f"check passed: {len(agent_files)} agents, {len(skill_files)} skills validated")
 PY
+
+for t in plugins/*/tests/*.sh; do
+  [ -e "$t" ] || continue
+  bash "$t" >/dev/null || { echo "check failed: $t"; bash "$t" | grep FAIL; exit 1; }
+done
+echo "plugin tests passed"
