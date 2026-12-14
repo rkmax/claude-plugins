@@ -28,7 +28,6 @@ plugins/unlead/
 plugins/draft/
   .claude-plugin/plugin.json
   hooks/hooks.json, hooks/register.ts    mod: /draft and /send, keeps typed prompts as parts
-  hooks/draft.ts                         draft state and the text /send hands over
   tests/draft.test.ts, tests/draft.sh    behavior tests (claude plugin test, run by check.sh)
 ```
 
