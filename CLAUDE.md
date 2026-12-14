@@ -5,7 +5,8 @@ Claude Code plugin marketplace
 `plugins/<name>/` with its manifest in `.claude-plugin/plugin.json`, skills
 in `skills/<skill>/SKILL.md` and optional agents in `agents/`. No build.
 A plugin that ships code (`draft`) keeps its tests in `tests/*.sh`, which
-`check.sh` runs.
+`check.sh` runs; `draft`'s run `claude plugin test`, so they need the `claude`
+CLI on PATH (CI installs it).
 
 ## Check
 

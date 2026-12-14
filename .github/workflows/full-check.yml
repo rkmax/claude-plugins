@@ -9,4 +9,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+      # The draft mod's tests run on Claude Code's own test kit.
+      - run: npm install -g @anthropic-ai/claude-code
       - run: bash .claude/harness/full-check.sh
